@@ -6,13 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ============================================================
-# 开关
+# 启动！
 # ============================================================
 option(ENABLE_JUDGE "Enable judge logging module" ON)
-option(ENABLE_EVALUATE "Enable evaluate module (requires ENABLE_JUDGE)" ON)
+option(ENABLE_EVALUATE "Enable evaluate module (requires ENABLE_JUDGE)" OFF)
 
 # ============================================================
-# 依赖
+# 这里是包含了 OpenCV 的依赖
 # ============================================================
 find_package(OpenCV 4.5 REQUIRED)
 
@@ -22,7 +22,7 @@ include_directories(
 )
 
 # ============================================================
-# 源文件
+# 这里是包含了你项目里面需要链接的源文件
 # ============================================================
 set(SOURCES
     src/main.cpp
@@ -48,7 +48,7 @@ else()
 endif()
 
 # ============================================================
-# 构建
+# 加入构建文件 然后你在 build 里面就能找到他
 # ============================================================
 add_executable(${PROJECT_NAME} ${SOURCES})
 
